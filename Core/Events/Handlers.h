@@ -7,8 +7,13 @@
 class DialogueManager;
 class DialogueRuntimeState;
 
-void SetupInteractionHandlers(EventBus& eventBus, DialogueManager& dialogueManager, DialogueRuntimeState& dialogueState);
+class InteractionEventHandler 
+{
+public:
+	static void SetupInteractionHandlers(EventBus& eventBus, DialogueManager& dialogueManager, DialogueRuntimeState& dialogueState);
 
-std::optional<Entity> FindClosestInteractable(Entity player, Registry& registry);
+	static std::optional<Entity> FindClosestInteractable(Entity player, Registry& registry);
 
-float CalculateDistance(const TransformComponent& a, const TransformComponent& b);
+private:
+	static float CalculateDistance(const TransformComponent& a, const TransformComponent& b);
+};

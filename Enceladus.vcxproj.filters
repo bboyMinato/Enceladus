@@ -377,6 +377,9 @@
     <ClInclude Include="ThirdParty\ImGui\imstb_truetype.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Core\ECS\PickupComponent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".github\copilot-instructions.md" />
@@ -434,6 +437,9 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="Assets\sprites\witch_walk.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Assets\sprites\pickup_sprite.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

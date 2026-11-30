@@ -1,26 +1,35 @@
-#include "Handlers.h"
-#include <cmath>
-#include "../Managers/DialogueManager.h"
+#include "../ECS/DialogueComponent.h"
 #include "../ECS/InteractableComponent.h"
+#include "../ECS/PickupComponent.h"
+#include "../Managers/DialogueManager.h"
 #include "../Systems/DialogueSystem.h"
 #include "../Utility/DialogueRuntimeState.h"
-#include "../ECS/DialogueComponent.h"
+#include "Handlers.h"
+#include <cmath>
 
-void SetupInteractionHandlers(EventBus& eventBus, DialogueManager& dialogueManager, DialogueRuntimeState& dialogueState)
+void InteractionEventHandler::SetupInteractionHandlers(EventBus& eventBus, DialogueManager& dialogueManager, DialogueRuntimeState& dialogueState)
 {
     eventBus.Subscribe<InteractionEvent>([&eventBus, &dialogueState](const InteractionEvent &event)
     {
-        const auto* interactable = event.target.Get<InteractableComponent>();
-		const auto* dialogue = event.target.Get<DialogueComponent>();
+		Entity target = event.target;
+        auto* interactable = target.Get<InteractableComponent>();
 
-		if (!interactable || !dialogue ||
-            (interactable->oneShot && interactable->used) ||
-            dialogueState.m_isActive)
+        if (!interactable || (interactable->oneShot && interactable->used) || dialogueState.m_isActive)
         {
             return;
         }
 
-		eventBus.Emit(DialogueEvent{ event.player, event.target, dialogue->dialogueId, dialogue->startNodeId });
+        if (target.HasComponent<PickupComponent>())
+        {
+            eventBus.Emit(PickupEvent{ event.player, target });
+            return;
+        }
+
+        const auto* dialogue = target.Get<DialogueComponent>();
+        if (dialogue)
+        {
+            eventBus.Emit(DialogueEvent{ event.player, target, dialogue->dialogueId, dialogue->startNodeId });
+        }
     });
 
     eventBus.Subscribe<DialogueEvent>(
@@ -59,7 +68,7 @@ void SetupInteractionHandlers(EventBus& eventBus, DialogueManager& dialogueManag
         });
 }
 
-std::optional<Entity> FindClosestInteractable(Entity player, Registry& registry)
+std::optional<Entity> InteractionEventHandler::FindClosestInteractable(Entity player, Registry& registry)
 {
     const TransformComponent *playerTransform = player.Get<TransformComponent>();
 
@@ -90,7 +99,7 @@ std::optional<Entity> FindClosestInteractable(Entity player, Registry& registry)
     return closestEntity;
 }
 
-float CalculateDistance(const TransformComponent& a, const TransformComponent& b)
+float InteractionEventHandler::CalculateDistance(const TransformComponent& a, const TransformComponent& b)
 {
     float dx = b.x - a.x;
     float dy = b.y - a.y;

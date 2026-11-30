@@ -76,7 +76,7 @@ void ControllerSystem::HandleInteraction(Registry& registry, const InputSystem& 
 
 	if (WasKeyPressed(input, controller.interactPrimary, controller.interactSecondary))
 	{
-		std::optional<Entity> closestInteractable = FindClosestInteractable(entity, registry);
+		std::optional<Entity> closestInteractable = InteractionEventHandler::FindClosestInteractable(entity, registry);
 
 		if (closestInteractable.has_value())
 		{

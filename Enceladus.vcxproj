@@ -226,6 +226,7 @@ exit /B 0</Command>
     <ClInclude Include="Core\ECS\Entity.h" />
     <ClInclude Include="Core\ECS\InteractableComponent.h" />
     <ClInclude Include="Core\ECS\MovementComponent.h" />
+    <ClInclude Include="Core\ECS\PickupComponent.h" />
     <ClInclude Include="Core\ECS\Registry.h" />
     <ClInclude Include="Core\ECS\SpriteAnimationComponent.h" />
     <ClInclude Include="Core\ECS\SpriteComponent.h" />
@@ -315,6 +316,7 @@ exit /B 0</Command>
     <Image Include="Assets\map\Texture\TX Tileset Grass.png" />
     <Image Include="Assets\map\Texture\TX Tileset Stone Ground.png" />
     <Image Include="Assets\map\Texture\TX Tileset Wall.png" />
+    <Image Include="Assets\sprites\pickup_sprite.png" />
     <Image Include="Assets\sprites\witch_idle.png" />
     <Image Include="Assets\sprites\witch_walk.png" />
   </ItemGroup>

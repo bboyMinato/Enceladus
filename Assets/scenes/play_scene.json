@@ -57,8 +57,8 @@
       },
       "dialogue": {
         "dialogueId": "yuuki_intro",
-        "startNodeId": "start",
-        "repeatNodeId": "repeat"
+        "repeatNodeId": "repeat",
+        "startNodeId": "start"
       },
       "interactable": {
         "interactionRange": 50.0,
@@ -114,6 +114,38 @@
         "x": 2000.0,
         "y": 480.0
       }
+    },
+    {
+      "collider": {
+        "height": 22,
+        "isStatic": true,
+        "isTrigger": false,
+        "offsetX": 5,
+        "offsetY": 5,
+        "width": 22
+      },
+      "interactable": {
+        "interactionRange": 100.0,
+        "oneShot": true,
+        "requiresKey": true,
+        "used": false
+      },
+      "key": "test_pickup",
+      "pickup": {},
+      "sprite": {
+        "height": 32,
+        "isVisible": true,
+        "texture": "pickup_sprite",
+        "width": 32
+      },
+      "tag": "Coin",
+      "transform": {
+        "rotation": -18.0,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "x": 2050.0,
+        "y": 451.0
+      }
     }
   ],
   "music": [
@@ -139,6 +171,10 @@
     {
       "filePath": "sprites/witch_v2_walk.png",
       "name": "player_v2_walk"
+    },
+    {
+      "filePath": "sprites/pickup_sprite.png",
+      "name": "pickup_sprite"
     }
   ],
   "tileMap": {

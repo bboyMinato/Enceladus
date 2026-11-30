@@ -4,6 +4,7 @@
 #include "../ECS/DialogueComponent.h"
 #include "../ECS/InteractableComponent.h"
 #include "../ECS/MovementComponent.h"
+#include "../ECS/PickupComponent.h"
 #include "../ECS/Registry.h"
 #include "../ECS/SpriteAnimationComponent.h"
 #include "../ECS/SpriteComponent.h"
@@ -233,6 +234,7 @@ bool SceneLoader::LoadEntities(const Json& document, Scene& scene)
 		ApplyCameraComponent(entityDef, entity);
 		ApplyInteractableComponent(entityDef, entity);
 		ApplyDialogueComponent(entityDef, entity);
+		ApplyPickupComponent(entityDef, entity);
 	}
 
 	return true;
@@ -718,6 +720,16 @@ void SceneLoader::ApplyDialogueComponent(const Json& entityDef, Entity& entity)
 	);
 }
 
+void SceneLoader::ApplyPickupComponent(const Json& entityDef, Entity& entity)
+{
+	if (!entityDef.contains("pickup") || !entityDef["pickup"].is_object())
+	{
+		return;
+	}
+
+	entity.Add<PickupComponent>();
+}
+
 std::string SceneLoader::ToAssetPathString(const std::filesystem::path& filePath)
 {
 	return filePath.generic_string();
@@ -897,6 +909,11 @@ std::expected<Json, std::string> SceneLoader::SerializeEntity(Scene& scene, cons
 				ToAssetPathString(controller->m_sourcePath)
 			}
 		};
+	}
+
+	if (entity.HasComponent<PickupComponent>())
+	{
+		entityDefinition["pickup"] = Json::object();
 	}
 
 	return entityDefinition;

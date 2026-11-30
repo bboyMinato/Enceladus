@@ -4,6 +4,7 @@
 #include "../Managers/SceneManager.h"
 #include "../Utility/DialogueRuntimeState.h"
 #include "IState.h"	
+#include <vector>
 
 #ifdef _DEBUG
 #include "../Utility/DebugHelpers.h"
@@ -30,6 +31,9 @@ private:
 	Entity* m_camera;
 	EventBus m_eventBus;
 	DialogueRuntimeState m_dialogueState;
+	std::vector<Entity> m_pendingPickups;
+
+	bool m_handlersRegistered{false};
 
 #ifdef _DEBUG
 	DebugHelper m_debugHelper;

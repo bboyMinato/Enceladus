@@ -3,6 +3,7 @@
 #include "../ECS/ControllerComponent.h"
 #include "../ECS/InteractableComponent.h"
 #include "../ECS/MovementComponent.h"
+#include "../ECS/PickupComponent.h"
 #include "../ECS/SpriteComponent.h"
 #include "../ECS/TagComponent.h"
 #include "../ECS/TransformComponent.h"
@@ -76,13 +77,48 @@ void PlayState::OnEnter(Engine& engine)
 		SDL_Log("Failed to load dialogue: test_rework.json");
 	}
 
-	SetupInteractionHandlers(m_eventBus,  engine.GetDialogueManager(), m_dialogueState);
+	if (!m_handlersRegistered)
+	{
+		InteractionEventHandler::SetupInteractionHandlers(m_eventBus,  engine.GetDialogueManager(), m_dialogueState);
+
+		m_eventBus.Subscribe<PickupEvent>([this](const PickupEvent& event)
+		{
+			Scene* scene = m_sceneManager.GetScene();
+			if (!scene || !scene->GetRegistry().IsValid(event.pickupEntity))
+			{
+				SDL_Log("Cannot collect pickup: entity is not in the active scene.");
+				return;
+			}
+
+			Entity pickup = event.pickupEntity;
+			auto* interactable = pickup.Get<InteractableComponent>();
+
+			if (!interactable || !pickup.HasComponent<PickupComponent>())
+			{
+				SDL_Log("Cannot collect pickup: required component is missing.");
+				return;
+			}
+
+			if (interactable->oneShot && interactable->used)
+			{
+				return;
+			}
+
+			m_pendingPickups.push_back(pickup);
+			interactable->oneShot = true;
+			interactable->used = true;
+		});
+
+		m_handlersRegistered = true;
+	}
 }
 
 void PlayState::OnExit(Engine& engine)
 {
 	m_player = {};
 	m_camera = {};
+
+	m_pendingPickups.clear();
 
 	m_sceneManager.Unload(engine);
 
@@ -123,6 +159,13 @@ void PlayState::Update(Engine& engine, float deltaTime)
 	}
 
 	ControllerSystem::Update(scene->GetRegistry(), input, m_eventBus);
+
+	for (Entity pickup : m_pendingPickups)
+	{
+		scene->DestroyEntity(pickup);
+	}
+
+	m_pendingPickups.clear();
 
 	MovementSystem::Update(scene->GetRegistry(), deltaTime);
 	CollisionSystem::Update(scene->GetRegistry());
@@ -165,7 +208,10 @@ void PlayState::Render(Engine &engine, SDL_Renderer *renderer)
 	int windowHeight = 0;
 	renderSystem.GetOutputSize(windowWidth, windowHeight);
 
-	renderSystem.RenderDialogue(m_dialogueState, windowWidth, windowHeight, engine.GetTextManager());
+	if (m_dialogueState.m_isActive)
+	{
+		renderSystem.RenderDialogue(m_dialogueState, windowWidth, windowHeight, engine.GetTextManager());
+	}
 }
 
 #ifdef _DEBUG
