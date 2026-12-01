@@ -2,6 +2,7 @@
 #include "../ECS/ColliderComponent.h"
 #include "../ECS/ControllerComponent.h"
 #include "../ECS/DialogueComponent.h"
+#include "../ECS/HealthComponent.h"
 #include "../ECS/InteractableComponent.h"
 #include "../ECS/MovementComponent.h"
 #include "../ECS/PickupComponent.h"
@@ -730,6 +731,21 @@ void SceneLoader::ApplyPickupComponent(const Json& entityDef, Entity& entity)
 	entity.Add<PickupComponent>();
 }
 
+void SceneLoader::ApplyHealthComponent(const Json& entityDef, Entity& entity)
+{
+	if (!entityDef.contains("health") || !entityDef["health"].is_object())
+	{
+		return;
+	}
+
+	const Json& healthDef = entityDef["health"];
+	
+	entity.Add<HealthComponent>(
+		healthDef.value("health", 100.0f),
+		healthDef.value("maxHealth", 100.0f)
+	);
+}
+
 std::string SceneLoader::ToAssetPathString(const std::filesystem::path& filePath)
 {
 	return filePath.generic_string();
@@ -914,6 +930,15 @@ std::expected<Json, std::string> SceneLoader::SerializeEntity(Scene& scene, cons
 	if (entity.HasComponent<PickupComponent>())
 	{
 		entityDefinition["pickup"] = Json::object();
+	}
+
+	if (const HealthComponent* health = entity.Get<HealthComponent>())
+	{
+		entityDefinition["health"] =
+		{
+			{ "health", health->health },
+			{ "maxHealth", health->maxHealth }
+		};
 	}
 
 	return entityDefinition;
