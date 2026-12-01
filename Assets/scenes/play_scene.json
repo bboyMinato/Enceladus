@@ -21,6 +21,10 @@
       "controller": {
         "path": "player_controller.json"
       },
+      "health": {
+        "health": 100.0,
+        "maxHealth": 100.0
+      },
       "key": "player",
       "movement": {
         "moveSpeed": 200.0

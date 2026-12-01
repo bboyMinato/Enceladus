@@ -16,6 +16,10 @@
 #ifdef _DEBUG
 #include <imgui.h>
 #endif
+#include "../../ECS/PickupComponent.h"
+#include "../Components/PickupComponentEditor.h"
+#include "../../ECS/HealthComponent.h"
+#include "../Components/HealthComponentEditor.h"
 
 void InspectorPanel::Render(Engine& engine, Scene& scene, EditorContext& context)
 {
@@ -107,6 +111,16 @@ bool InspectorPanel::RenderEntity(Engine& engine, Entity& entity, const Scene& s
 		changed |= SpriteAnimationComponentEditor::Render(engine, entity);
 	}
 
+	if (entity.HasComponent<PickupComponent>())
+	{
+		changed |= PickupComponentEditor::Render(entity);
+	}
+
+	if (entity.HasComponent<HealthComponent>())
+	{
+		changed |= HealthComponentEditor::Render(entity);
+	}
+
 	return changed;
 #else
 	(void)engine;
@@ -173,6 +187,18 @@ bool InspectorPanel::RenderAddComponent(Engine& engine, Scene& scene, Entity& en
 	{
 		auto& animation = entity.Add<SpriteAnimationComponent>();
 		animation.animationSetName = animationSets.begin()->first;
+		changed = true;
+	}
+
+	if (ImGui::MenuItem("Pickup", nullptr, false, !entity.HasComponent<PickupComponent>()))
+	{
+		entity.Add<PickupComponent>();
+		changed = true;
+	}
+
+	if (ImGui::MenuItem("Health", nullptr, false, !entity.HasComponent<HealthComponent>()))
+	{
+		entity.Add<HealthComponent>();
 		changed = true;
 	}
 

@@ -152,6 +152,7 @@ exit /B 0</Command>
   <ItemGroup>
     <ClCompile Include="Core\Config\AppSetting.cpp" />
     <ClCompile Include="Core\Editor\Components\CameraComponentEditor.cpp" />
+    <ClCompile Include="Core\Editor\Components\PickupComponentEditor.cpp" />
     <ClCompile Include="Core\Editor\Components\SpriteAnimationComponentEditor.cpp" />
     <ClCompile Include="Core\Editor\Components\ColliderComponentEditor.cpp" />
     <ClCompile Include="Core\Editor\Components\MovementComponentEditor.cpp" />
@@ -193,6 +194,7 @@ exit /B 0</Command>
     <ClCompile Include="Core\World\Scene.cpp" />
     <ClCompile Include="Core\World\SceneLoader.cpp" />
     <ClCompile Include="Core\Editor\Panels\InspectorPanel.cpp" />
+    <ClCompile Include="Core\Editor\Components\HealthComponentEditor.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ThirdParty\ImGui\backends\imgui_impl_sdl2.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
@@ -224,6 +226,7 @@ exit /B 0</Command>
     <ClInclude Include="Core\ECS\ControllerComponent.h" />
     <ClInclude Include="Core\ECS\DialogueComponent.h" />
     <ClInclude Include="Core\ECS\Entity.h" />
+    <ClInclude Include="Core\ECS\HealthComponent.h" />
     <ClInclude Include="Core\ECS\InteractableComponent.h" />
     <ClInclude Include="Core\ECS\MovementComponent.h" />
     <ClInclude Include="Core\ECS\PickupComponent.h" />
@@ -232,6 +235,7 @@ exit /B 0</Command>
     <ClInclude Include="Core\ECS\SpriteComponent.h" />
     <ClInclude Include="Core\ECS\TagComponent.h" />
     <ClInclude Include="Core\ECS\TransformComponent.h" />
+    <ClInclude Include="Core\Editor\Components\PickupComponentEditor.h" />
     <ClInclude Include="Core\Editor\Components\SpriteAnimationComponentEditor.h" />
     <ClInclude Include="Core\Editor\Components\CameraComponentEditor.h" />
     <ClInclude Include="Core\Editor\Components\ColliderComponentEditor.h" />
@@ -282,6 +286,7 @@ exit /B 0</Command>
     <ClInclude Include="Core\World\SceneLoader.h" />
     <ClInclude Include="Core\World\TileMap.h" />
     <ClInclude Include="Core\Editor\Panels\InspectorPanel.h" />
+    <ClInclude Include="Core\Editor\Components\HealthComponentEditor.h" />
     <ClInclude Include="ThirdParty\ImGui\imconfig.h" />
     <ClInclude Include="ThirdParty\ImGui\imgui_internal.h" />
     <ClInclude Include="ThirdParty\ImGui\imstb_rectpack.h" />

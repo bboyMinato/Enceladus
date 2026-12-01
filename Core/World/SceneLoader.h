@@ -39,6 +39,7 @@ private:
 	static void ApplyTransformComponent(const Json& entityDef, Entity& entity);
 	static void ApplyDialogueComponent(const Json& entityDef, Entity& entity);
 	static void ApplyPickupComponent(const Json& entityDef, Entity& entity);
+	static void ApplyHealthComponent(const Json& entityDef, Entity& entity);
 
 	static std::string ToAssetPathString(const std::filesystem::path& filePath);
 	static std::expected<Json, std::string> SerializeAssetDefinitions(const std::vector<std::string>& assetNames, const AssetFilePaths& filePaths,
